@@ -1,58 +1,111 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #23362b;
+  background: #f1f4ed;
+}
 
-body, * {
-    font-family: 'Roboto', sans-serif;
-    margin: 0;
-    padding: 0;
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.shell {
+  width: min(56rem, calc(100% - 2rem));
+  margin: clamp(2rem, 8vw, 5rem) auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 h1 {
-    margin: 1rem;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.1;
 }
 
-.cards {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
+.button {
+  display: inline-block;
+  padding: .65rem 1rem;
+  border: 0;
+  border-radius: .5rem;
+  background: #27583c;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
 }
+
+.button:hover { background: #1d452e; }
+
+a { color: #27583c; }
+
+:focus-visible {
+  outline: 3px solid #8c4d12;
+  outline-offset: 3px;
+}
+
+.table-wrap, .card, .empty {
+  border: 1px solid #cbd7c9;
+  border-radius: .75rem;
+  background: #fff;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: .9rem 1rem;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+th { background: #e4ede1; }
+tbody tr + tr { border-top: 1px solid #e0e8de; }
+.empty { padding: 1rem; }
+
+.back-link, .page-link { display: inline-block; }
+.back-link { margin-bottom: 1rem; }
+.page-link { margin-top: 1rem; }
 
 .card {
-    flex-basis: 31%;
-    margin: 1rem 0.4rem;
-    padding: 1rem 0.4rem 2.5rem 0.4rem;
-    border: solid 1px lightgrey;
-    border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
 }
 
-.card__email {
-    font-size: 1rem;
+.field { margin-bottom: 1rem; }
+
+label {
+  display: block;
+  margin-bottom: .35rem;
+  font-weight: 650;
 }
 
-.form-wrapper {
-    font-size: 18px;
-    max-width: 768px;
-    margin: 2rem auto;
-    padding: 2rem;
-    border: solid 1px lightgrey;
-    border-radius: 15px;
-    box-shadow: 3px 2px 6px lightgrey;
+input, textarea {
+  display: block;
+  width: 100%;
+  padding: .65rem;
+  border: 1px solid #879989;
+  border-radius: .4rem;
+  font: inherit;
 }
 
-label, input {
-    margin-top: 5px;
-    display: block;
-    font-size: inherit;
-}
+textarea { resize: vertical; }
 
-input[type="text"] {
-    padding: .25rem;
-}
-
-input[type="submit"] {
-    background-color: lightgrey;
-    border: none;
-    padding: .375rem 1rem;
-    margin-top: 10px;
+.error {
+  margin: .35rem 0 .5rem;
+  color: #963323;
 }
