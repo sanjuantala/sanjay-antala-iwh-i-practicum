@@ -9,12 +9,12 @@ Use a developer test account. Create a private app with the read and write scope
 | Label | Internal name | Field type |
 | --- | --- | --- |
 | Name | `name` | Single-line text, primary display property |
-| Light | `light_requirement` | Single-line text |
-| Watering notes | `watering_notes` | Multi-line text |
+| Light requirement | `light_requirement` | Single-line text |
+| Watering notes | `watering_notes` | Single-line text |
 
 Add at least three records, such as Snake plant, Pothos, and Peace lily.
 
-The test-account list view URL has the form `https://app.hubspot.com/contacts/<test-account-id>/objects/<custom-object-id>/views/all/list`. Add the actual list-view link here after setting up the object.
+[Plant Care Records in the HubSpot developer test account](https://app-na2.hubspot.com/contacts/248241389/objects/2-272942408/views/all/list)
 
 ## Run locally
 
