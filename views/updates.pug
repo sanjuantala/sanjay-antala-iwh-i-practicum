@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  a.back-link(href='/') Return to the homepage
+  h1 Add a plant
+
+  form.card(method='post' action='/update-cobj')
+    if formError
+      p.error(role='alert')= formError
+    each field in fields
+      - const error = errors && errors[field.name]
+      .field
+        label(for=field.name)= field.label
+        if field.name === 'watering_notes'
+          textarea(id=field.name name=field.name rows='3' maxlength=field.maxLength placeholder=field.placeholder required aria-invalid=error ? 'true' : undefined aria-describedby=error ? field.name + '-error' : undefined)= values[field.name]
+        else
+          input(id=field.name name=field.name type='text' value=values[field.name] maxlength=field.maxLength placeholder=field.placeholder required aria-invalid=error ? 'true' : undefined aria-describedby=error ? field.name + '-error' : undefined)
+        if error
+          p.error(id=field.name + '-error')= error
+    button.button(type='submit') Save plant

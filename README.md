@@ -1,28 +1,24 @@
-# Welcome to the Integrating With HubSpot I: Foundations Practicum
+# Plant Care Library
 
-This repository is for the Integrating With HubSpot I: Foundations course. This practicum is one of two requirements for receiving your Integrating With HubSpot I: Foundations certification. You must also take the exam and receive a passing grade (at least 75%).
+A small Node.js app for listing plant care records in HubSpot CRM and adding new records from a browser form.
 
-To read the full directions, please go to the [practicum instructions](https://app.hubspot.com/academy/l/tracks/1092124/1093824/5493?language=en).
+## HubSpot test account
 
-**Put your HubSpot developer test account custom objects URL link here:** https://app.hubspot.com/contacts/l/objects/${custom-obj-number}/views/all/list
+Use a developer test account. Create a private app with the read and write scopes for `crm.schemas.custom`, `crm.objects.custom`, and `crm.objects.contacts`. Create a **Plant Care Record** custom object and allow it to associate with Contacts.
 
-___
-## Tips:
-- Commit to your repository often. Even if you make small tweaks to your code, it’s best to be committing to your repository frequently.
-- The subject of the custom object is up to you. Feel free to get creative!
-- Please create a test account and include your private app access token in your repo.
-- Ensure you re-merge any working branches into the main branch.
-- DO NOT ADD YOUR PRIVATE APP TOKEN TO YOUR REPOSITORY. 
+| Label | Internal name | Field type |
+| --- | --- | --- |
+| Name | `name` | Single-line text, primary display property |
+| Light | `light_requirement` | Single-line text |
+| Watering notes | `watering_notes` | Multi-line text |
 
-## Pre-requisites:
-- Using [Node](https://nodejs.org/en/download) and node packages
-- Using [Express](https://expressjs.com/en/starter/installing.html)
-- Using [Axios](https://axios-http.com/docs/intro)
-- Using [Pug templating system](https://pugjs.org/api/getting-started.html)
-- Using the command line
-- Using [Git and GitHub](https://product.hubspot.com/blog/git-and-github-tutorial-for-beginners)
+Add at least three records, such as Snake plant, Pothos, and Peace lily.
 
-## Requirements
-- All work must be your own. During the grading process we will check the revision history. Submissions that do not meet this requirement will not be considered.
-- You must have at least two new routes in your index.js file and one new pug template for the homepage.
-- You must create a developer test account and link to it in your README.md file. Submissions that do not meet this requirement will not be considered.
+The test-account list view URL has the form `https://app.hubspot.com/contacts/<test-account-id>/objects/<custom-object-id>/views/all/list`. Add the actual list-view link here after setting up the object.
+
+## Run locally
+
+1. Install dependencies with `npm ci`.
+2. Copy `.env.example` to `.env`. Set `HUBSPOT_ACCESS_TOKEN` to the private app token and `HUBSPOT_OBJECT_TYPE` to the custom object type ID (for example, `2-12345678`). Keep `.env` local.
+3. Run `npm start` and open [http://127.0.0.1:3000](http://127.0.0.1:3000).
+4. Choose **Add to this table**, save a plant, and confirm it appears on the homepage and in the HubSpot test account.

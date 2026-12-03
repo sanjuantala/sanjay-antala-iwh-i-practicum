@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  header.page-header
+    h1 Plant Care Library
+    a.button(href='/update-cobj') Add to this table
+
+  if plants.length
+    .table-wrap
+      table(aria-label='Plant care records')
+        thead
+          tr
+            each field in fields
+              th(scope='col')= field.label
+        tbody
+          each plant in plants
+            tr
+              each field in fields
+                td= plant.properties[field.name] || '—'
+  else
+    p.empty No plants to display.
+
+  if nextPage
+    a.page-link(href='/?after=' + encodeURIComponent(nextPage)) Next page
